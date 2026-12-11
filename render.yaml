@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: support-ticket-triage
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        value: /tmp/triage.db
+      - key: ACTIVE_MODEL_VERSION
+        value: tfidf-v1
+      - key: REVIEWER_USERNAME
+        value: reviewer
+      - key: REVIEWER_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true

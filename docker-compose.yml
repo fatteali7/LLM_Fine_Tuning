@@ -1,0 +1,15 @@
+services:
+  triage-api:
+    build: .
+    container_name: triage-app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    environment:
+      APP_ENV: production
+      DATABASE_URL: /app/data/triage.db
+      ACTIVE_MODEL_VERSION: tfidf-v1
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Environment & secrets
+.env
+*.db
+*.db-wal
+*.db-shm
+
+# Large generated / model artifacts (keep small tracked configs/metrics)
+data/raw/*.jsonl
+data/processed/*.jsonl
+data/artifacts/*.joblib
+data/artifacts/hf_models/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

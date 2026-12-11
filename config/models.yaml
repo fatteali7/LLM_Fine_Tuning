@@ -1,0 +1,48 @@
+# Model registry configuration.
+# Switch or roll back by setting ACTIVE_MODEL_VERSION env var or updating default_version.
+default_version: tfidf-v1
+
+models:
+  tfidf-v1:
+    type: tfidf
+    artifact_path: data/artifacts/tfidf_v1.joblib
+    confidence_threshold: 0.50
+    enabled: true
+    description: "TF-IDF (1-2 ngrams) + 3 calibrated LogisticRegression heads"
+
+  llm-base:
+    type: hf_llm
+    base_model_id: Qwen/Qwen2.5-1.5B-Instruct
+    adapter_path: null
+    quantization: none
+    confidence_threshold: 0.70
+    max_new_tokens: 120
+    enabled: true
+    description: "Untrained small instruct LLM baseline (requires transformers + weights)"
+
+  llm-lora:
+    type: hf_llm
+    base_model_id: Qwen/Qwen2.5-1.5B-Instruct
+    adapter_path: data/artifacts/hf_models/llm-lora
+    quantization: none
+    confidence_threshold: 0.75
+    max_new_tokens: 120
+    enabled: true
+    description: "PEFT LoRA fine-tuned small LLM (trained in Colab/Kaggle notebook)"
+
+  llm-quantized:
+    type: hf_llm
+    base_model_id: Qwen/Qwen2.5-1.5B-Instruct
+    adapter_path: data/artifacts/hf_models/llm-lora
+    quantization: int8_dynamic
+    confidence_threshold: 0.75
+    max_new_tokens: 120
+    enabled: true
+    description: "Quantized LoRA small LLM (4-bit NF4 in notebook / int8 dynamic on CPU)"
+
+  placeholder-dev:
+    type: placeholder
+    confidence_threshold: 0.70
+    enabled: true
+    description: "Explicitly labelled placeholder stub for local smoke tests without weights"
+

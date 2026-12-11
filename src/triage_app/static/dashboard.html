@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Support Ticket Triage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="noir-bg"></div>
+  <div class="noir-grid"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-dot"></span>
+        <span>Support Ticket Triage</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Triage</a>
+        <a href="/review">Review Queue</a>
+        <a href="/dashboard" class="active">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="dashboard-root" class="container">
+    <div class="page-header">
+      <div>
+        <h1>Operations <span class="accent-word">Dashboard</span></h1>
+        <p class="muted">Live ticket volume, severity mix, response latency, correction rate, and drift.</p>
+      </div>
+      <button id="refresh-dashboard-btn" type="button" class="btn-secondary">Refresh</button>
+    </div>
+
+    <section class="stat-grid">
+      <div class="stat-card">
+        <div class="muted">Total Tickets</div>
+        <div id="stat-total" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="muted">Pending Review</div>
+        <div id="stat-pending" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="muted">Corrected</div>
+        <div id="stat-corrected" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="muted">Latency (p50 / p95)</div>
+        <div id="stat-latency" class="stat-value">0 / 0 ms</div>
+      </div>
+      <div class="stat-card">
+        <div class="muted">Correction Rate</div>
+        <div id="stat-correction-rate" class="stat-value">0.0%</div>
+      </div>
+    </section>
+
+    <div class="row">
+      <section class="card">
+        <h2>Severity Mix</h2>
+        <div id="severity-bars"></div>
+      </section>
+      <section class="card">
+        <h2>Category Mix</h2>
+        <div id="category-bars"></div>
+      </section>
+    </div>
+
+    <div class="row">
+      <section class="card">
+        <h2>Model Versions</h2>
+        <div id="model-breakdown"></div>
+      </section>
+      <section class="card">
+        <h2>Review Reasons</h2>
+        <div id="reason-breakdown"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="actions" style="justify-content: space-between; margin-top: 0;">
+        <h2 style="margin: 0;">Monitoring &amp; Ticket-Type Drift</h2>
+        <span id="drift-badge" class="badge">insufficient_data</span>
+      </div>
+      <p id="monitoring-summary" class="muted"></p>
+      <div id="drift-shifts"></div>
+    </section>
+  </main>
+
+  <footer class="noir-footer">
+    <div class="noir-watermark">TELEMETRY</div>
+    <div>Latency &bull; Review Rate &bull; PSI Drift Detection</div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

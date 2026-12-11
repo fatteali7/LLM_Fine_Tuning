@@ -1,0 +1,84 @@
+{
+  "results": [
+    {
+      "concurrency": 1,
+      "requests": 100,
+      "wall_seconds": 2.454,
+      "rps": 40.75,
+      "ok_200": 100,
+      "errors": 0,
+      "status_counts": {
+        "200": 100
+      },
+      "p50_ms": 22.67,
+      "p95_ms": 31.48,
+      "p99_ms": 47.04,
+      "max_ms": 66.34,
+      "server_rss_mb": 176.6
+    },
+    {
+      "concurrency": 10,
+      "requests": 100,
+      "wall_seconds": 1.143,
+      "rps": 87.51,
+      "ok_200": 100,
+      "errors": 0,
+      "status_counts": {
+        "200": 100
+      },
+      "p50_ms": 87.48,
+      "p95_ms": 244.65,
+      "p99_ms": 305.8,
+      "max_ms": 318.44,
+      "server_rss_mb": 179.8
+    },
+    {
+      "concurrency": 25,
+      "requests": 100,
+      "wall_seconds": 2.117,
+      "rps": 47.23,
+      "ok_200": 100,
+      "errors": 0,
+      "status_counts": {
+        "200": 100
+      },
+      "p50_ms": 360.28,
+      "p95_ms": 1013.54,
+      "p99_ms": 1413.09,
+      "max_ms": 1657.52,
+      "server_rss_mb": 185.1
+    },
+    {
+      "concurrency": 50,
+      "requests": 100,
+      "wall_seconds": 1.853,
+      "rps": 53.97,
+      "ok_200": 100,
+      "errors": 0,
+      "status_counts": {
+        "200": 100
+      },
+      "p50_ms": 627.25,
+      "p95_ms": 1178.37,
+      "p99_ms": 1267.4,
+      "max_ms": 1441.07,
+      "server_rss_mb": 187.9
+    },
+    {
+      "concurrency": 100,
+      "requests": 100,
+      "wall_seconds": 2.101,
+      "rps": 47.6,
+      "ok_200": 100,
+      "errors": 0,
+      "status_counts": {
+        "200": 100
+      },
+      "p50_ms": 1078.33,
+      "p95_ms": 1674.22,
+      "p99_ms": 1905.05,
+      "max_ms": 2006.21,
+      "server_rss_mb": 194.9
+    }
+  ]
+}

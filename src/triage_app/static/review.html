@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Queue | Support Ticket Triage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="noir-bg"></div>
+  <div class="noir-grid"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-dot"></span>
+        <span>Support Ticket Triage</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/">Triage</a>
+        <a href="/review" class="active">Review Queue</a>
+        <a href="/dashboard">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Human Review <span class="accent-word">Queue</span></h1>
+        <p class="muted">
+          Inspect, correct, approve, or delete low-confidence and fallback tickets.
+        </p>
+      </div>
+    </div>
+
+    <section id="login-card" class="card hidden">
+      <h2>Reviewer Sign In</h2>
+      <p class="muted">Sign in to review, correct, approve, or delete tickets.</p>
+      <form id="login-form">
+        <div class="row">
+          <div>
+            <label for="login-username">Username</label>
+            <input id="login-username" type="text" required autocomplete="username" />
+          </div>
+          <div>
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" required autocomplete="current-password" />
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" class="shiny-cta">Sign In &rarr;</button>
+        </div>
+      </form>
+      <div id="login-error" class="alert alert-error hidden"></div>
+    </section>
+
+    <section id="review-controls" class="card">
+      <div class="actions" style="justify-content: space-between; margin-top: 0;">
+        <h2 style="margin: 0;">Pending Items</h2>
+        <button id="logout-btn" type="button" class="btn-secondary hidden">Sign Out</button>
+      </div>
+      <div class="row" style="align-items: end; margin-top: 0.75rem;">
+        <div>
+          <label for="reason-filter">Filter by Reason</label>
+          <select id="reason-filter">
+            <option value="">All reasons</option>
+            <option value="low_confidence">low_confidence</option>
+            <option value="invalid_output">invalid_output</option>
+            <option value="model_error">model_error</option>
+          </select>
+        </div>
+        <div class="actions" style="margin-top: 0;">
+          <button id="refresh-reviews-btn" type="button" class="btn-secondary">Refresh Queue</button>
+        </div>
+      </div>
+      <div id="review-message" class="alert hidden"></div>
+    </section>
+
+    <section id="review-list"></section>
+  </main>
+
+  <footer class="noir-footer">
+    <div class="noir-watermark">REVIEW</div>
+    <div>Human-in-the-Loop Corrections &bull; Audit Trail</div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

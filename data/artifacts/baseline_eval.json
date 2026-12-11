@@ -1,0 +1,160 @@
+{
+  "model_version": "tfidf-v1",
+  "calibration": {
+    "temperatures": {
+      "category": 0.4,
+      "severity": 0.4,
+      "component": 0.4
+    },
+    "chosen_threshold": 0.5,
+    "target_accepted_accuracy": 0.99,
+    "sweep": [
+      {
+        "threshold": 0.5,
+        "coverage": 0.9659,
+        "review_rate": 0.0341,
+        "accepted_exact_accuracy": 1.0
+      },
+      {
+        "threshold": 0.525,
+        "coverage": 0.9659,
+        "review_rate": 0.0341,
+        "accepted_exact_accuracy": 1.0
+      },
+      {
+        "threshold": 0.55,
+        "coverage": 0.9545,
+        "review_rate": 0.0455,
+        "accepted_exact_accuracy": 1.0
+      },
+      {
+        "threshold": 0.575,
+        "coverage": 0.9545,
+        "review_rate": 0.0455,
+        "accepted_exact_accuracy": 1.0
+      },
+      {
+        "threshold": 0.6,
+        "coverage": 0.9432,
+        "review_rate": 0.0568,
+        "accepted_exact_accuracy": 1.0
+      },
+      {
+        "threshold": 0.625,
+        "coverage": 0.9432,
+        "review_rate": 0.0568,
+        "accepted_exact_accuracy": 1.0
+      },
+      {
+        "threshold": 0.65,
+        "coverage": 0.9318,
+        "review_rate": 0.0682,
+        "accepted_exact_accuracy": 1.0
+      },
+      {
+        "threshold": 0.675,
+        "coverage": 0.8977,
+        "review_rate": 0.1023,
+        "accepted_exact_accuracy": 1.0
+      },
+      {
+        "threshold": 0.7,
+        "coverage": 0.8864,
+        "review_rate": 0.1136,
+        "accepted_exact_accuracy": 1.0
+      },
+      {
+        "threshold": 0.725,
+        "coverage": 0.8636,
+        "review_rate": 0.1364,
+        "accepted_exact_accuracy": 1.0
+      },
+      {
+        "threshold": 0.75,
+        "coverage": 0.8295,
+        "review_rate": 0.1705,
+        "accepted_exact_accuracy": 1.0
+      },
+      {
+        "threshold": 0.775,
+        "coverage": 0.7614,
+        "review_rate": 0.2386,
+        "accepted_exact_accuracy": 1.0
+      },
+      {
+        "threshold": 0.8,
+        "coverage": 0.7273,
+        "review_rate": 0.2727,
+        "accepted_exact_accuracy": 1.0
+      },
+      {
+        "threshold": 0.825,
+        "coverage": 0.6477,
+        "review_rate": 0.3523,
+        "accepted_exact_accuracy": 1.0
+      },
+      {
+        "threshold": 0.85,
+        "coverage": 0.5682,
+        "review_rate": 0.4318,
+        "accepted_exact_accuracy": 1.0
+      },
+      {
+        "threshold": 0.875,
+        "coverage": 0.5227,
+        "review_rate": 0.4773,
+        "accepted_exact_accuracy": 1.0
+      },
+      {
+        "threshold": 0.9,
+        "coverage": 0.4659,
+        "review_rate": 0.5341,
+        "accepted_exact_accuracy": 1.0
+      }
+    ]
+  },
+  "dev": {
+    "model_version": "tfidf-v1",
+    "split": "dev",
+    "num_samples": 88,
+    "is_placeholder": false,
+    "category_macro_f1": 1.0,
+    "severity_macro_f1": 0.9807,
+    "macro_f1": 0.9904,
+    "component_accuracy": 0.9886,
+    "exact_match_accuracy": 0.9773,
+    "valid_json_rate": 1.0,
+    "latency_mean_ms": 9.812,
+    "latency_p50_ms": 9.476,
+    "latency_p95_ms": 15.02,
+    "rss_memory_mb": 152.22,
+    "peak_alloc_mb": 0.24,
+    "confidence_threshold": 0.5,
+    "review_rate": 0.0341,
+    "accepted_exact_accuracy": 1.0
+  },
+  "test": {
+    "model_version": "tfidf-v1",
+    "split": "test",
+    "num_samples": 88,
+    "is_placeholder": false,
+    "category_macro_f1": 1.0,
+    "severity_macro_f1": 0.9362,
+    "macro_f1": 0.9681,
+    "component_accuracy": 1.0,
+    "exact_match_accuracy": 0.9432,
+    "valid_json_rate": 1.0,
+    "latency_mean_ms": 8.3,
+    "latency_p50_ms": 7.88,
+    "latency_p95_ms": 13.007,
+    "rss_memory_mb": 152.34,
+    "peak_alloc_mb": 0.24,
+    "confidence_threshold": 0.5,
+    "review_rate": 0.0455,
+    "accepted_exact_accuracy": 0.9643
+  },
+  "test_injection_subset": {
+    "count": 6,
+    "exact_match_accuracy": 1.0
+  }
+}

@@ -1,0 +1,9 @@
+# CI Model Quality Gate thresholds.
+# Blocks any candidate model that degrades below the committed baseline floor.
+min_macro_f1: 0.85
+min_component_accuracy: 0.85
+min_valid_json_rate: 0.95
+max_macro_f1_drop_vs_baseline: 0.02
+disallow_placeholder: true
+baseline_eval_path: data/artifacts/baseline_eval.json
+

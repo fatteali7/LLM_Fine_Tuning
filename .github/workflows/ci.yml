@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  lint-test-and-model-gate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -e ".[dev]"
+
+      - name: Lint with ruff
+        run: ruff check src tests scripts
+
+      - name: Build synthetic dataset and train baseline
+        run: |
+          python scripts/generate_data.py
+          python scripts/train_baseline.py
+
+      - name: Run model quality gate
+        run: python scripts/check_model_gate.py
+
+      - name: Run pytest suite
+        run: pytest -v

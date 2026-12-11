@@ -1,0 +1,40 @@
+{
+  "results": [
+    {
+      "model_version": "tfidf-v1",
+      "split": "test",
+      "num_samples": 88,
+      "is_placeholder": false,
+      "category_macro_f1": 1.0,
+      "severity_macro_f1": 0.9362,
+      "macro_f1": 0.9681,
+      "component_accuracy": 1.0,
+      "exact_match_accuracy": 0.9432,
+      "valid_json_rate": 1.0,
+      "latency_mean_ms": 7.82,
+      "latency_p50_ms": 7.462,
+      "latency_p95_ms": 11.494,
+      "rss_memory_mb": 151.79,
+      "peak_alloc_mb": 0.26,
+      "confidence_threshold": 0.5,
+      "review_rate": 0.0455,
+      "accepted_exact_accuracy": 0.9643,
+      "source": "local",
+      "memory_label": "151.8 MB RSS"
+    }
+  ],
+  "skipped": [
+    {
+      "model_version": "llm-base",
+      "reason": "Not yet benchmarked locally or exported to data\\artifacts\\llm_eval_results.json. Run notebooks/train_lora_triage.ipynb on Colab/Kaggle GPU."
+    },
+    {
+      "model_version": "llm-lora",
+      "reason": "Not yet benchmarked locally or exported to data\\artifacts\\llm_eval_results.json. Run notebooks/train_lora_triage.ipynb on Colab/Kaggle GPU."
+    },
+    {
+      "model_version": "llm-quantized",
+      "reason": "Not yet benchmarked locally or exported to data\\artifacts\\llm_eval_results.json. Run notebooks/train_lora_triage.ipynb on Colab/Kaggle GPU."
+    }
+  ]
+}

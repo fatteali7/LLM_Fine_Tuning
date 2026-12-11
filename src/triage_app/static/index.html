@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support Ticket Triage | Red Noir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="noir-bg"></div>
+  <div class="noir-grid"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-dot"></span>
+        <span>Support Ticket Triage</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" class="active">Triage</a>
+        <a href="/review">Review Queue</a>
+        <a href="/dashboard">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <div class="hero-pill">
+          <span class="ping-wrap">
+            <span class="ping-ring"></span>
+            <span class="ping-core"></span>
+          </span>
+          <span>PII-Scrubbed &bull; Confidence-Gated &bull; Audit Ready</span>
+        </div>
+        <h1>Triage Support <span class="accent-word">Ticket</span></h1>
+        <p class="muted">
+          Scrub personal data before storage and predict category, severity, component, and summary.
+        </p>
+      </div>
+      <span id="active-model-badge" class="badge">Loading model...</span>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Support Ticket</h2>
+
+        <div class="model-bar">
+          <div class="actions" style="margin-top: 0;">
+            <label for="model-select" style="margin: 0;">Model</label>
+            <select id="model-select"></select>
+          </div>
+          <div class="actions" style="margin-top: 0;">
+            <button id="switch-model-btn" type="button" class="btn-secondary">Switch</button>
+            <button id="rollback-model-btn" type="button" class="btn-secondary">Rollback</button>
+          </div>
+        </div>
+
+        <form id="triage-form">
+          <label for="ticket-text">Ticket Description</label>
+          <textarea
+            id="ticket-text"
+            placeholder="Paste an IT/software support ticket (emails, phones, IPs, and tokens are scrubbed automatically)..."
+            required
+          ></textarea>
+
+          <div class="preset-row">
+            <button id="fill-sample-btn" type="button" class="btn-chip">Login outage (PII)</button>
+            <button type="button" class="btn-chip" data-preset="billing">Double charge</button>
+            <button type="button" class="btn-chip" data-preset="performance">Slow dashboard</button>
+            <button type="button" class="btn-chip" data-preset="injection">Prompt injection</button>
+          </div>
+
+          <button type="submit" class="shiny-cta btn-block">Triage Ticket &rarr;</button>
+        </form>
+        <div id="triage-error" class="alert alert-error hidden"></div>
+      </section>
+
+      <section id="triage-result-card" class="card">
+        <h2>Triage Record</h2>
+        <div id="sev-meter" class="sev-meter">
+          <span class="sev-pill" data-sev="low">Low</span>
+          <span class="sev-pill" data-sev="medium">Medium</span>
+          <span class="sev-pill" data-sev="high">High</span>
+          <span class="sev-pill" data-sev="critical">Critical</span>
+        </div>
+
+        <div class="kv-table">
+          <span class="kv-key">Status</span>
+          <span id="res-status" class="kv-val muted">Not triaged yet</span>
+
+          <span class="kv-key">Category</span>
+          <span id="res-category" class="kv-val">-</span>
+
+          <span class="kv-key">Component</span>
+          <span id="res-component" class="kv-val">-</span>
+
+          <span class="kv-key">Summary</span>
+          <span id="res-summary" class="kv-val">-</span>
+
+          <span class="kv-key">Confidence</span>
+          <span id="res-confidence" class="kv-val">-</span>
+
+          <span class="kv-key">Model</span>
+          <span id="res-model" class="kv-val">-</span>
+
+          <span class="kv-key">Latency / PII</span>
+          <span id="res-meta" class="kv-val">-</span>
+        </div>
+
+        <details class="raw-toggle">
+          <summary>Scrubbed Ticket &amp; Raw JSON</summary>
+          <pre id="res-scrubbed" class="ticket-box">Submit a ticket to inspect scrubbed text.</pre>
+          <pre id="res-raw-json" class="ticket-box">{}</pre>
+        </details>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>This Session</h2>
+      <div id="session-history" class="muted">No tickets triaged in this browser session yet.</div>
+    </section>
+
+    <section class="card">
+      <h2>CSV Batch Upload</h2>
+      <p class="muted">
+        Upload a UTF-8 CSV with a <code>text</code> column (max 500 rows, 2 MB). Runs asynchronously with retries and deduplication.
+      </p>
+      <form id="batch-form">
+        <div class="row" style="align-items: end;">
+          <div>
+            <label for="csv-file">CSV File</label>
+            <input id="csv-file" type="file" accept=".csv,text/csv" required />
+          </div>
+          <div class="actions" style="margin-top: 0;">
+            <button type="submit" class="btn-secondary">Upload &amp; Start Batch</button>
+          </div>
+        </div>
+      </form>
+      <div id="batch-status" class="alert hidden"></div>
+    </section>
+  </main>
+
+  <footer class="noir-footer">
+    <div class="noir-watermark">TRIAGE</div>
+    <div>FastAPI &bull; SQLite WAL &bull; Scikit-Learn &bull; Transformers &amp; PEFT LoRA</div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

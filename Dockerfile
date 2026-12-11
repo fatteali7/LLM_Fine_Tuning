@@ -18,6 +18,7 @@ RUN pip install --upgrade pip && \
     pip install . && \
     python scripts/generate_data.py && \
     python scripts/train_baseline.py && \
+    python -c "from triage_app.api.app import app; from triage_app.api.routes_ui import STATIC_DIR; assert (STATIC_DIR / 'index.html').exists()" && \
     chown -R appuser:appuser /app
 
 USER appuser

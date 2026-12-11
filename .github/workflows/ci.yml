@@ -36,4 +36,4 @@ jobs:
         run: python scripts/check_model_gate.py
 
       - name: Run pytest suite
-        run: pytest -v
+        run: python -m pytest -v
